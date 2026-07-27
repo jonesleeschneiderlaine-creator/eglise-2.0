@@ -16,6 +16,9 @@ const KEYS = {
   auth: 'eglise_auth'
 };
 
+// Mot de passe administrateur
+const ADMIN_PASSWORD = 'eglise123!';
+
 export function AppDataProvider({ children }) {
   const [events, setEvents] = useState(defaultEvents);
   const [members, setMembers] = useState(defaultMembers);
@@ -96,8 +99,18 @@ export function AppDataProvider({ children }) {
   }, [scores]);
 
   // === AUTH ===
-  const login = useCallback((password) => password === 'admin123', []);
-  const logout = useCallback(() => setAuth(false), []);
+  const login = useCallback((password) => {
+    if (password === ADMIN_PASSWORD) {
+      setAuth(true);
+      return true;
+    }
+    return false;
+  }, []);
+
+  const logout = useCallback(() => {
+    setAuth(false);
+    lsSet(KEYS.auth, false);
+  }, []);
 
   const resetAll = useCallback(() => {
     setEvents(defaultEvents);
