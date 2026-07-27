@@ -1,0 +1,49 @@
+/* =============================================
+   Variables CSS - Charte graphique officielle
+   Église de DIEU de la Grâce par la Foi en Christ
+   ============================================= */
+
+:root {
+  /* Couleurs dorées */
+  --color-gold: #b8860b;
+  --color-gold-light: #e9c46a;
+  --color-gold-medium: #c9a03d;
+  --color-gold-soft: #d4a33a;
+  --color-gold-vibrant: #dbb45c;
+
+  /* Dégradé doré */
+  --gradient-gold: linear-gradient(135deg, #b8860b, #d4a33a);
+
+  /* Texte */
+  --color-text: #1e2a2f;
+  --color-text-secondary: #3e2c22;
+
+  /* Fonds */
+  --color-bg: #ffffff;
+  --color-bg-secondary: #fefaf0;
+  --color-bg-tertiary: #fffcf5;
+  --color-border: #f0e2c5;
+
+  /* États */
+  --color-success: #27ae60;
+  --color-error: #e74c3c;
+  --color-warning: #f39c12;
+
+  /* Ombres */
+  --shadow-sm: 0 1px 3px rgba(184, 134, 11, 0.08);
+  --shadow-md: 0 4px 12px rgba(184, 134, 11, 0.12);
+  --shadow-lg: 0 12px 28px rgba(184, 134, 11, 0.18);
+
+  /* Polices */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Espacement */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition: 0.25s ease;
+}
