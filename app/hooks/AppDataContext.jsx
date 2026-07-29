@@ -13,11 +13,15 @@ const KEYS = {
   members: 'eglise_members',
   quizzes: 'eglise_quizzes',
   scores: 'eglise_scores',
-  auth: 'eglise_auth'
+  auth: 'eglise_auth',
+  user: 'eglise_user'  // Nouvelle clé pour stocker l'utilisateur
 };
 
-// Mot de passe administrateur
-const ADMIN_PASSWORD = 'eglise123!';
+// Comptes par défaut
+const USERS = [
+  { username: 'admin', password: 'eglise123!', role: 'admin' },
+  { username: 'membre', password: 'membre123!', role: 'membre' }
+];
 
 export function AppDataProvider({ children }) {
   const [events, setEvents] = useState(defaultEvents);
@@ -25,6 +29,7 @@ export function AppDataProvider({ children }) {
   const [quizzes, setQuizzes] = useState(defaultQuizzes);
   const [scores, setScores] = useState(defaultQuizScores);
   const [auth, setAuth] = useState(false);
+  const [user, setUser] = useState(null);  // Stocke l'utilisateur connecté
   const [hydrated, setHydrated] = useState(false);
 
   // Hydratation depuis localStorage
@@ -34,6 +39,7 @@ export function AppDataProvider({ children }) {
     setQuizzes(lsGet(KEYS.quizzes, defaultQuizzes));
     setScores(lsGet(KEYS.scores, defaultQuizScores));
     setAuth(lsGet(KEYS.auth, false));
+    setUser(lsGet(KEYS.user, null));
     setHydrated(true);
   }, []);
 
@@ -43,6 +49,7 @@ export function AppDataProvider({ children }) {
   useEffect(() => { if (hydrated) lsSet(KEYS.quizzes, quizzes); }, [quizzes, hydrated]);
   useEffect(() => { if (hydrated) lsSet(KEYS.scores, scores); }, [scores, hydrated]);
   useEffect(() => { if (hydrated) lsSet(KEYS.auth, auth); }, [auth, hydrated]);
+  useEffect(() => { if (hydrated) lsSet(KEYS.user, user); }, [user, hydrated]);
 
   // === EVENTS ===
   const addEvent = useCallback((event) => {
@@ -87,7 +94,6 @@ export function AppDataProvider({ children }) {
     const id = Math.max(0, ...scores.map((x) => x.id)) + 1;
     const scoreEntry = { ...s, id };
     setScores((prev) => [...prev, scoreEntry]);
-    // Marquer le quiz comme complété pour le membre
     setMembers((prev) =>
       prev.map((m) =>
         m.id === s.membre_id
@@ -98,10 +104,14 @@ export function AppDataProvider({ children }) {
     return scoreEntry;
   }, [scores]);
 
-  // === AUTH ===
-  const login = useCallback((password) => {
-    if (password === ADMIN_PASSWORD) {
+  // === AUTH - MODIFIÉ ===
+  const login = useCallback((username, password) => {
+    const userFound = USERS.find(
+      (u) => u.username === username && u.password === password
+    );
+    if (userFound) {
       setAuth(true);
+      setUser({ username: userFound.username, role: userFound.role });
       return true;
     }
     return false;
@@ -109,7 +119,9 @@ export function AppDataProvider({ children }) {
 
   const logout = useCallback(() => {
     setAuth(false);
+    setUser(null);
     lsSet(KEYS.auth, false);
+    lsSet(KEYS.user, null);
   }, []);
 
   const resetAll = useCallback(() => {
@@ -125,7 +137,7 @@ export function AppDataProvider({ children }) {
     members, addMember, updateMember, deleteMember,
     quizzes, addQuiz, updateQuiz, deleteQuiz,
     scores, addScore,
-    auth, login, logout,
+    auth, user, login, logout,
     resetAll
   };
 

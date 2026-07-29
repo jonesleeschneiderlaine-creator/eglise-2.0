@@ -46,8 +46,22 @@ export default function HomePage() {
 
   return (
     <>
-      {/* HERO */}
-      <section className="hero">
+      {/* HERO AVEC IMAGE hero3.jpeg EN ARRIÈRE-PLAN */}
+      <section 
+        className="hero"
+        style={{
+          backgroundImage: 'linear-gradient(rgba(30, 42, 47, 0.65), rgba(30, 42, 47, 0.75)), url(/images/hero1.jpeg)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          minHeight: '80vh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          textAlign: 'center',
+          color: '#fff'
+        }}
+      >
         <div className="container-x fade-in">
           <div
             style={{
@@ -62,8 +76,10 @@ export default function HomePage() {
           >
             <i className="fa-solid fa-dove" /> Bienvenue dans la maison du Père
           </div>
-          <h1>Église de DIEU de la Grâce<br />par la Foi en Christ</h1>
-          <p>
+          <h1 style={{ color: '#fff', fontSize: 'clamp(2rem, 5vw, 3.75rem)', marginBottom: '1rem', textShadow: '0 2px 12px rgba(0,0,0,0.4)' }}>
+            Église de DIEU de la Grâce<br />par la Foi en Christ
+          </h1>
+          <p style={{ fontSize: 'clamp(1rem, 2vw, 1.25rem)', maxWidth: '720px', margin: '0 auto 2rem', opacity: 0.95 }}>
             Une communauté de foi, d'espérance et d'amour. Venez découvrir la grâce
             transformatrice de Jésus-Christ dans nos cultes et nos activités.
           </p>
@@ -140,51 +156,77 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* PASTEUR */}
-      <section className="section">
-        <div className="container-x">
-          <h2 className="section-title">Notre Pasteur</h2>
-          <div className="gold-divider" />
-          <div
-            className="card fade-in"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'minmax(180px, 220px) 1fr',
-              gap: '2rem',
-              alignItems: 'center',
-              maxWidth: 800,
-              margin: '0 auto',
-              marginTop: '2rem'
-            }}
-          >
-            <div
-              style={{
-                width: '100%', aspectRatio: '1',
-                borderRadius: '50%',
-                background: 'var(--gradient-gold)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                color: '#fff', fontSize: 60, fontFamily: 'var(--font-serif)',
-                fontWeight: 700, boxShadow: 'var(--shadow-md)'
-              }}
-            >
-              {pasteur ? pasteur.nom.split(' ').map((n) => n[0]).join('') : 'ER'}
-            </div>
-            <div>
-              <h3 style={{ color: 'var(--color-gold)', fontSize: '1.75rem' }}>
-                Pasteur {pasteur ? pasteur.nom : 'Élisée Rome'}
-              </h3>
-              <p style={{ color: 'var(--color-text-secondary)', fontStyle: 'italic', marginBottom: '0.75rem' }}>
-                « La grâce de Dieu suffit, car ma puissance s'accomplit dans la faiblesse. » — 2 Corinthiens 12:9
-              </p>
-              <p>
-                Le Pasteur Élisée Rome conduit avec passion et onction l'Église de DIEU de la Grâce
-                par la Foi en Christ. Son ministère est marqué par un enseignement profond de la
-                Parole, un amour sincère pour les âmes et un engagement ferme envers la communauté.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* NOTRE HISTOIRE - remplace "Notre Pasteur" */}
+<section className="section">
+  <div className="container-x">
+    <h2 className="section-title">Notre Histoire</h2>
+    <div className="gold-divider" />
+    <div
+      className="card fade-in"
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'minmax(180px, 220px) 1fr',
+        gap: '2rem',
+        alignItems: 'center',
+        maxWidth: 900,
+        margin: '0 auto',
+        marginTop: '2rem'
+      }}
+    >
+      {/* Logo à la place de ER */}
+      <div
+        style={{
+          width: '100%',
+          aspectRatio: '1',
+          borderRadius: '50%',
+          overflow: 'hidden',
+          background: 'var(--gradient-gold)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          boxShadow: 'var(--shadow-md)',
+          border: '3px solid var(--color-gold-light)'
+        }}
+      >
+        <img
+          src="/images/logo.jpg"
+          alt="Logo Église de DIEU de la Grâce"
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover'
+          }}
+          onError={(e) => {
+            e.target.style.display = 'none';
+            e.target.parentElement.innerHTML = '<span style="font-size: 60px; color: #fff; font-family: var(--font-serif); font-weight: 700;">✝</span>';
+          }}
+        />
+      </div>
+      <div>
+        <h3 style={{ color: 'var(--color-gold)', fontSize: '1.75rem', marginBottom: '0.5rem' }}>
+          Notre Pasteur
+        </h3>
+        <p style={{ fontSize: '1.1rem', color: 'var(--color-gold-medium)', fontWeight: 600, marginBottom: '0.75rem' }}>
+          Pasteur Élisée Rome
+        </p>
+        <p style={{ color: 'var(--color-text-secondary)', fontStyle: 'italic', marginBottom: '0.75rem' }}>
+          « La grâce de Dieu suffit, car ma puissance s'accomplit dans la faiblesse. » — 2 Corinthiens 12:9
+        </p>
+        <p style={{ color: 'var(--color-text)', lineHeight: 1.7 }}>
+          Le Pasteur Élisée Rome est le fondateur et le leader spirituel de l'Église de DIEU de la Grâce 
+          par la Foi en Christ. Son parcours est marqué par une rencontre profonde avec la grâce de Dieu 
+          qui l'a transformé et appelé au ministère.
+        </p>
+        <p style={{ color: 'var(--color-text)', lineHeight: 1.7, marginTop: '0.5rem' }}>
+          Avec une passion pour la Parole de Dieu et un amour sincère pour les âmes, il enseigne avec 
+          clarté et onction, guidant la communauté dans la foi en Jésus-Christ. Son engagement envers 
+          les églises de Bobin et Fortin reflète sa vision d'une Église vivante, unie et ancrée dans 
+          la grâce.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
 
       {/* GALERIE */}
       <section className="section bg-cream-light">
